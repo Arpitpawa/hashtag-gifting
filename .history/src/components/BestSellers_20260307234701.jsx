@@ -1,0 +1,251 @@
+import { Heart, ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef } from "react";
+
+function BestSellers() {
+
+  const sliderRef = useRef(null);
+
+  const scrollLeft = () => {
+    sliderRef.current.scrollBy({
+      left: -350,
+      behavior: "smooth"
+    });
+  };
+
+  const scrollRight = () => {
+    sliderRef.current.scrollBy({
+      left: 350,
+      behavior: "smooth"
+    });
+  };
+
+  const products = [
+    {
+      name: "Custom Socks",
+      price: "Rs. 590",
+      old: "Rs. 690",
+      save: "Save 14%",
+      image1: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad",
+      image2: "https://images.unsplash.com/photo-1516826957135-700dedea698c",
+      link: "/product/custom-socks",
+      badge: "Best Seller"
+    },
+    {
+      name: "CineMagic Clap",
+      price: "Rs. 690",
+      old: "Rs. 890",
+      save: "Save 22%",
+      image1: "https://images.unsplash.com/photo-1517841905240-472988babdf9",
+      image2: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e",
+      link: "/product/cinemagic-clap",
+      badge: ""
+    },
+    {
+      name: "Travel Memory Box",
+      price: "Rs. 1290",
+      old: "Rs. 1390",
+      save: "Save 7%",
+      image1: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a",
+      image2: "https://images.unsplash.com/photo-1524499982521-1ffd58dd89ea",
+      link: "/product/travel-memory-box",
+      badge: ""
+    },
+    {
+      name: "Wedding Caricature",
+      price: "Rs. 490",
+      old: "Rs. 590",
+      save: "Save 17%",
+      image1: "https://images.unsplash.com/photo-1520857014576-2c4f4c972b57",
+      image2: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1",
+      link: "/product/wedding-caricature",
+      badge: "Best Seller"
+    },
+    {
+      name: "Metal Wallet Card",
+      price: "Rs. 990",
+      old: "Rs. 1090",
+      save: "Save 10%",
+      image1: "https://images.unsplash.com/photo-1511988617509-a57c8a288659",
+      image2: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      link: "/product/metal-wallet-card",
+      badge: "Best Seller"
+    }
+  ];
+
+  const categories = [
+    "Personalized",
+    "Birthday",
+    "Anniversary",
+    "Girlfriend",
+    "Boyfriend",
+    "Cakes & Bouquet"
+  ];
+
+  return (
+
+    <section className="py-5 bg-section">
+
+      <div className="max-w-7xl mx-auto px-6">
+
+        {/* TITLE */}
+
+        <div className="text-center mb-5">
+
+          <h2 className="text-3xl font-semibold">
+            Best Sellers
+          </h2>
+
+          <p className="text-gray-500 mt-2">
+            Tried, tested, and totally gift-worthy!
+          </p>
+
+        </div>
+
+
+        {/* CATEGORY PILLS */}
+
+        <div className="flex justify-center flex-wrap gap-4 mb-6">
+
+          {categories.map((cat, index) => (
+
+            <button
+              key={index}
+              className={`
+              px-6 py-2 rounded-full border text-sm transition
+              ${index === 0
+                ? "bg-[#cdb4db] text-white border-[#cdb4db]"
+                : "border-gray-300 text-gray-700 hover:border-[#cdb4db] hover:text-[#cdb4db]"
+              }
+              `}
+            >
+              {cat}
+            </button>
+
+          ))}
+
+        </div>
+
+
+        {/* PRODUCT SLIDER */}
+
+        <div className="relative">
+
+          {/* LEFT ARROW */}
+
+          <button
+            onClick={scrollLeft}
+            className="absolute -left-6 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full z-10"
+          >
+            <ChevronLeft size={20}/>
+          </button>
+
+
+          {/* PRODUCTS */}
+
+          <div
+            ref={sliderRef}
+            className="flex gap-8 overflow-x-auto scroll-smooth no-scrollbar"
+          >
+
+            {products.map((product, index) => (
+
+              <a
+                key={index}
+                href={product.link}
+                className="min-w-[280px] group block cursor-pointer"
+              >
+
+                {/* IMAGE */}
+
+                <div className="relative overflow-hidden rounded-xl">
+
+                  {/* MAIN IMAGE */}
+
+                  <img
+                    src={product.image1}
+                    loading="lazy"
+                    className="w-full h-[300px] object-cover transition-opacity duration-300 group-hover:opacity-0"
+                  />
+
+                  {/* HOVER IMAGE */}
+
+                  <img
+                    src={product.image2}
+                    loading="lazy"
+                    className="w-full h-[300px] object-cover absolute top-0 left-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+
+                  {/* WISHLIST */}
+
+                  <button className="absolute top-3 right-3 bg-white p-2 rounded-full shadow">
+
+                    <Heart size={16}/>
+
+                  </button>
+
+                  {/* BADGE */}
+
+                  {product.badge && (
+
+                    <span className="absolute top-3 left-3 bg-black text-white text-xs px-3 py-1 rounded-full">
+                      {product.badge}
+                    </span>
+
+                  )}
+
+                </div>
+
+
+                {/* PRODUCT INFO */}
+
+                <div className="mt-3">
+
+                  <h3 className="text-gray-800 font-medium">
+                    {product.name}
+                  </h3>
+
+                  <div className="flex items-center gap-2 text-sm mt-1">
+
+                    <span className="font-semibold">
+                      {product.price}
+                    </span>
+
+                    <span className="text-gray-400 line-through">
+                      {product.old}
+                    </span>
+
+                    <span className="text-red-500">
+                      {product.save}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+            ))}
+
+          </div>
+
+
+          {/* RIGHT ARROW */}
+
+          <button
+            onClick={scrollRight}
+            className="absolute -right-6 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full z-10"
+          >
+            <ChevronRight size={20}/>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  );
+
+}
+
+export default BestSellers;
