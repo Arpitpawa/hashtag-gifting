@@ -1,139 +1,142 @@
-import { Instagram, Facebook, Twitter } from "lucide-react";
-
 function Footer() {
-
   return (
+    <footer className="footer-texture mt-20">
 
-    <footer className="bg-gray-900 text-gray-300">
+      
 
+      {/* 🔶 MAIN FOOTER */}
       <div className="max-w-7xl mx-auto px-6 py-16">
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+        {/* GRID */}
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 text-sm text-gray-700">
 
-          {/* Brand */}
-
+          {/* COLUMN 1 */}
           <div>
-
-            <h3 className="text-xl font-semibold text-white mb-4">
-              Hashtagifting
-            </h3>
-
-            <p className="text-gray-400 text-sm">
-              Creating personalized gifts that make every moment special.
-            </p>
-
-            {/* Social */}
-
-            <div className="flex gap-4 mt-4">
-
-              <Instagram className="cursor-pointer hover:text-white"/>
-              <Facebook className="cursor-pointer hover:text-white"/>
-              <Twitter className="cursor-pointer hover:text-white"/>
-
-            </div>
-
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Gifting</h4>
+            <ul className="space-y-2">
+              <li>House Warming Gifts</li>
+              <li>Festive Gifting</li>
+              <li>E-Gift Cards</li>
+              <li>Corporate Gifts</li>
+              <li>Birthday Gifts</li>
+            </ul>
           </div>
 
-
-          {/* Shop */}
-
+          {/* COLUMN 2 */}
           <div>
-
-            <h4 className="text-white font-semibold mb-4">
-              Shop
-            </h4>
-
-            <ul className="space-y-2 text-sm">
-
-              <li className="hover:text-white cursor-pointer">
-                Birthday Gifts
-              </li>
-
-              <li className="hover:text-white cursor-pointer">
-                Anniversary Gifts
-              </li>
-
-              <li className="hover:text-white cursor-pointer">
-                Wedding Gifts
-              </li>
-
-              <li className="hover:text-white cursor-pointer">
-                Custom Gifts
-              </li>
-
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Shop By Price</h4>
+            <ul className="space-y-2">
+              <li>Gift Under 1000</li>
+              <li>Gift Under 2000</li>
+              <li>Gift Under 3000</li>
+              <li>Gift Under 5000</li>
             </ul>
-
           </div>
 
-
-          {/* Company */}
-
+          {/* COLUMN 3 */}
           <div>
-
-            <h4 className="text-white font-semibold mb-4">
-              Company
-            </h4>
-
-            <ul className="space-y-2 text-sm">
-
-              <li className="hover:text-white cursor-pointer">
-                About Us
-              </li>
-
-              <li className="hover:text-white cursor-pointer">
-                Contact
-              </li>
-
-              <li className="hover:text-white cursor-pointer">
-                Privacy Policy
-              </li>
-
-              <li className="hover:text-white cursor-pointer">
-                Terms
-              </li>
-
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Accessories</h4>
+            <ul className="space-y-2">
+              <li>Keychains</li>
+              <li>Stationery</li>
+              <li>Coffee Mugs</li>
+              <li>Shaped Cushions</li>
             </ul>
-
           </div>
 
+          {/* COLUMN 4 */}
+          <div>
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Travel</h4>
+            <ul className="space-y-2">
+              <li>Passport Holders</li>
+              <li>Perfume</li>
+              <li>Scarves</li>
+              <li>Eyewear Cases</li>
+            </ul>
+          </div>
 
-          {/* Contact */}
+          {/* COLUMN 5 */}
+          <div>
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Home Decor</h4>
+            <ul className="space-y-2">
+              <li>Wall Decor</li>
+              <li>Planters</li>
+              <li>Trunks</li>
+              <li>Candles</li>
+            </ul>
+          </div>
+
+        </div>
+{/* 🔶 TOP ILLUSTRATION */}
+      <div className="w-full">
+        <img
+          src="https://img.freepik.com/free-vector/pattern-christmas-gift-sketches_23-2147577410.jpg?semt=ais_hybrid&w=740&q=80"
+          alt="footer art"
+          className="w-full h-[550px] object-cover"
+        />
+      </div>
+        {/* 🔶 SECOND ROW */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 mt-12 text-sm text-gray-700">
 
           <div>
-
-            <h4 className="text-white font-semibold mb-4">
-              Contact
-            </h4>
-
-            <ul className="space-y-2 text-sm">
-
-              <li>
-                support@hashtagifting.com
-              </li>
-
-              <li>
-                +91 90000 00000
-              </li>
-
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Furniture</h4>
+            <ul className="space-y-2">
+              <li>Sofa</li>
+              <li>Pouffe</li>
+              <li>Tables</li>
+              <li>Cushions</li>
             </ul>
+          </div>
 
+          <div>
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Handbags</h4>
+            <ul className="space-y-2">
+              <li>Tote Bags</li>
+              <li>Sling Bags</li>
+              <li>Wallets</li>
+              <li>Backpacks</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Watches</h4>
+            <ul className="space-y-2">
+              <li>Metal Watches</li>
+              <li>Printed Watches</li>
+              <li>Watch Straps</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4 text-[var(--brown)]">Help</h4>
+            <ul className="space-y-2">
+              <li>Track Order</li>
+              <li>FAQs</li>
+              <li>Returns</li>
+              <li>Contact Us</li>
+            </ul>
           </div>
 
         </div>
 
+        {/* 🔶 DIVIDER */}
+        <div className="border-t border-[#e5dcd3] my-12"></div>
 
-        {/* Bottom Bar */}
+        {/* 🔶 BOTTOM */}
+        <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-600">
 
-        <div className="border-t border-gray-800 mt-12 pt-6 text-center text-sm text-gray-500">
+          <p>© 2026 Hashtag Gifting</p>
 
-          © 2026 Hashtagifting. All rights reserved.
+          <div className="flex gap-6 mt-4 md:mt-0">
+            <span>Privacy Policy</span>
+            <span>Terms</span>
+          </div>
 
         </div>
 
       </div>
 
     </footer>
-
   );
 }
 

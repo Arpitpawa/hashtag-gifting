@@ -27,7 +27,7 @@ function WhyChooseUs() {
 
   return (
 
-    <section className="py-24 bg-gray-50">
+    <section className="py-24 bg-white">
 
       <div className="max-w-7xl mx-auto px-6">
 
@@ -57,7 +57,7 @@ function WhyChooseUs() {
               className="text-center p-6 rounded-xl bg-white shadow-sm hover:shadow-lg transition"
             >
 
-              <div className="flex justify-center mb-4 text-purple-500">
+              <div className="flex justify-center mb-4 text-[var(--red)]">
                 {feature.icon}
               </div>
 

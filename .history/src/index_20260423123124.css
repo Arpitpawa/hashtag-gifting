@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* 🌈 THEME VARIABLES */
+:root {
+  --black: #0D0D0D;
+  --white: #FFFFFF;
+  --red: #E63946;
+  --brown: #8B5E3C;
+
+  /* ✅ NEW BACKGROUND COLORS */
+  --bg-main: #FAF7F2;     /* soft warm off-white */
+  --bg-section: #FFFFFF;  /* clean white */
+  --bg-alt: #F3EDE5;      /* optional soft beige (very light) */
+
+  --red: #E63946;
+
+  --pastel-pink: #FFE5EC;
+  --pastel-beige: #F8F1EA;
+  --pastel-peach: #FFD6C9;
+  --light-grey: #F5F5F5;
+}
+
+/* 🌍 GLOBAL STYLING */
+html, body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-main); /* ✅ NOW WORKS */
+  color: #222;
+
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+/* HEADINGS FONT */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ✨ SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.2) transparent;
+}
+
+/* 🔥 SMOOTH UI */
+* {
+  transition: all 0.3s ease;
+}
+
+/* 🔁 MARQUEE */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+/* 🎬 SLIDE */
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.3s ease forwards;
+}
+
+/* 📦 CONTAINER */
+.container-custom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* 🚫 REMOVE SCROLLBAR COMPLETELY */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* 🎨 SECTION BACKGROUND */
+.bg-section {
+  background: var(--bg-section);
+}
+
+/* 🎨 FOOTER TEXTURE */
+.footer-texture {
+  background-color: #F5EFE7;
+  background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  background-repeat: repeat;
+}

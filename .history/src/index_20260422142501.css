@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "tailwindcss";
+
+/* 🌈 THEME VARIABLES */
+:root {
+  --black: #0D0D0D;
+  --white: #FFFFFF;
+  --red: #E63946;
+  --brown: #8B5E3C;
+
+  --pastel-pink: #FFE5EC;
+  --pastel-beige: #F8F1EA;
+  --pastel-peach: #FFD6C9;
+  --light-grey: #F5F5F5;
+}
+
+/* 🌍 GLOBAL STYLING */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: #222;
+}
+
+/* 🔥 SMOOTH UI */
+* {
+  transition: all 0.3s ease;
+}
+
+/* ✨ SCROLLBAR (premium touch) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: 10px;
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+@keyframes slideInLeft {
+
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.3s ease forwards;
+}
+.container-custom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width:768px){
+  .container-custom{
+    padding-left:24px;
+    padding-right:24px;
+  }
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+@media (min-width:1024px){
+  .container-custom{
+    padding-left:32px;
+    padding-right:32px;
+  }
+}

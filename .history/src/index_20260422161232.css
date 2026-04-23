@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* 🌈 COLORS */
+:root {
+  --black: #0D0D0D;
+  --white: #FFFFFF;
+  --red: #E63946;
+  --brown: #8B5E3C;
+
+  --pastel-pink: #FFE5EC;
+  --pastel-beige: #F8F1EA;
+  --pastel-peach: #FFD6C9;
+  --light-grey: #F5F5F5;
+}
+
+/* 🌍 GLOBAL */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🔥 SMOOTH UI */
+* {
+  transition: all 0.25s ease;
+}
+
+/* 🚫 REMOVE SCROLLBAR */
+body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 🔁 ANNOUNCEMENT TEXT ANIMATION */
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 3s ease-in-out;
+}
+
+/* 🎬 MOBILE MENU */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.3s ease forwards;
+}
+
+/* 📦 CONTAINER */
+.container-custom {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding: 0 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding: 0 40px;
+  }
+}

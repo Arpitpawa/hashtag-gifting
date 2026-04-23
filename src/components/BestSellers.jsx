@@ -83,7 +83,7 @@ function BestSellers() {
 
   return (
 
-    <section className="py-5 bg-section">
+   <section className="py-16 bg-[var(--bg-section)]">
 
       <div className="max-w-[1450px] mx-auto px-4 md:px-6 lg:px-8">
 
@@ -91,7 +91,7 @@ function BestSellers() {
 
         <div className="text-center mb-5">
 
-          <h2 className="text-3xl font-semibold">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
             Best Sellers
           </h2>
 
@@ -111,12 +111,12 @@ function BestSellers() {
             <button
               key={index}
               className={`
-              px-6 py-2 rounded-full border text-sm transition
-              ${index === 0
-                ? "bg-[#cdb4db] text-white border-[#cdb4db]"
-                : "border-gray-300 text-gray-700 hover:border-[#cdb4db] hover:text-[#cdb4db]"
-              }
-              `}
+  px-6 py-2 rounded-full border text-sm transition
+  ${index === 0
+    ? "bg-[var(--red)] text-white border-[var(--red)]"
+    : "border-gray-300 text-gray-700 hover:border-[var(--red)] hover:text-[var(--red)]"
+  }
+`}
             >
               {cat}
             </button>
@@ -134,7 +134,7 @@ function BestSellers() {
 
           <button
             onClick={scrollLeft}
-            className="absolute -left-6 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full z-10"
+            className="absolute -left-6 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-md shadow-md hover:bg-[var(--red)] hover:text-white transition p-2 rounded-full z-10"
           >
             <ChevronLeft size={20}/>
           </button>
@@ -152,12 +152,12 @@ function BestSellers() {
               <a
                 key={index}
                 href={product.link}
-                className="min-w-[280px] group block cursor-pointer"
+                className="min-w-[280px] group block cursor-pointer bg-white p-3 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition transition"
               >
 
                 {/* IMAGE */}
 
-                <div className="relative overflow-hidden rounded-xl">
+                <div className="relative overflow-hidden rounded-lg">
 
                   {/* MAIN IMAGE */}
 
@@ -177,7 +177,7 @@ function BestSellers() {
 
                   {/* WISHLIST */}
 
-                  <button className="absolute top-3 right-3 bg-white p-2 rounded-full shadow">
+                  <button className="absolute top-3 right-3 bg-white/90 backdrop-blur-md p-2 rounded-full shadow hover:text-[var(--red)]">
 
                     <Heart size={16}/>
 
@@ -214,7 +214,7 @@ function BestSellers() {
                       {product.old}
                     </span>
 
-                    <span className="text-red-500">
+                    <span className="text-[var(--red)]">
                       {product.save}
                     </span>
 
@@ -233,7 +233,7 @@ function BestSellers() {
 
           <button
             onClick={scrollRight}
-            className="absolute -right-6 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full z-10"
+            className="absolute -right-6 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-md shadow-md hover:bg-[var(--red)] hover:text-white transition p-2 rounded-full z-10"
           >
             <ChevronRight size={20}/>
           </button>

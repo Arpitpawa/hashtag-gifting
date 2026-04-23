@@ -38,31 +38,27 @@ function HeroSlider() {
   };
 
   useEffect(() => {
-
     const interval = setInterval(() => {
       nextSlide();
     }, 5000);
 
     return () => clearInterval(interval);
-
   }, []);
 
   return (
-
-    <section className="relative w-full h-[520px] overflow-hidden">
+    <section className="relative w-full h-[100vh] overflow-hidden">
 
       {slides.map((slide, index) => (
 
         <div
           key={index}
           onClick={() => navigate(slide.link)}
-          className={`absolute w-full h-full transition-opacity duration-700 cursor-pointer ${
+          className={`absolute w-full h-full cursor-pointer transition-opacity duration-700 ${
             index === current ? "opacity-100 z-10" : "opacity-0"
           }`}
         >
 
-          {/* Image with Parallax Zoom */}
-
+          {/* Background Image */}
           <img
             src={slide.image}
             alt="hero"
@@ -71,32 +67,46 @@ function HeroSlider() {
             }`}
           />
 
-          {/* Dark overlay */}
-
-          <div className="absolute inset-0 bg-black/30"></div>
-
+          {/* Premium Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2a1a12]/80 via-black/50 to-transparent"></div>
 
           {/* Content */}
+          <div
+  className={`absolute z-20 left-8 md:left-20 top-1/2 -translate-y-1/2 text-white max-w-xl
+  bg-black/20 backdrop-blur-md p-6 md:p-8 rounded-2xl
+  transition-all duration-700 ${
+    index === current
+      ? "opacity-100 translate-y-0"
+      : "opacity-0 translate-y-10"
+  }`}
+>
 
-          <div className="absolute z-20 left-8 md:left-20 top-1/2 -translate-y-1/2 text-white max-w-xl">
-
-            <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight drop-shadow-lg">
               {slide.title}
             </h1>
 
-            <p className="text-sm md:text-lg mb-6">
+            <p className="text-sm md:text-lg mb-6 text-gray-200">
               {slide.text}
             </p>
 
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                navigate(slide.link);
-              }}
-              className="bg-primary hover:bg-primaryHover px-6 py-3 rounded-full transition"
-            >
-              Shop Now
-            </button>
+            <div className="flex gap-4">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(slide.link);
+                }}
+                className="bg-[var(--red)] px-6 py-3 rounded-full transition transform hover:scale-105 shadow-xl"
+              >
+                Shop Now
+              </button>
+
+              <button
+                onClick={(e) => e.stopPropagation()}
+                className="border border-white/70 px-6 py-3 rounded-full hover:bg-white hover:text-black transition backdrop-blur-sm"
+              >
+                Explore
+              </button>
+            </div>
 
           </div>
 
@@ -105,49 +115,48 @@ function HeroSlider() {
       ))}
 
       {/* LEFT ARROW */}
-
       <button
         onClick={(e) => {
           e.stopPropagation();
           prevSlide();
         }}
         className="
-        absolute z-30 left-6 top-1/2 -translate-y-1/2
-        bg-white/90 hover:bg-white
-        p-3 rounded-full
-        shadow-md hover:shadow-xl
-        transition duration-300
-        hover:scale-110
-        cursor-pointer
-        "
+hidden md:flex
+absolute z-30 left-6 top-1/2 -translate-y-1/2
+bg-black/40 text-white
+p-3 rounded-full
+hover:bg-[var(--red)]
+shadow-lg
+transition duration-300
+hover:scale-110
+backdrop-blur-md
+"
       >
-        <ChevronLeft size={22}/>
+        <ChevronLeft size={22} />
       </button>
 
-
       {/* RIGHT ARROW */}
-
       <button
         onClick={(e) => {
           e.stopPropagation();
           nextSlide();
         }}
         className="
-        absolute z-30 right-6 top-1/2 -translate-y-1/2
-        bg-white/90 hover:bg-white
-        p-3 rounded-full
-        shadow-md hover:shadow-xl
-        transition duration-300
-        hover:scale-110
-        cursor-pointer
-        "
+hidden md:flex
+absolute z-30 right-6 top-1/2 -translate-y-1/2
+bg-black/40 text-white
+p-3 rounded-full
+hover:bg-[var(--red)]
+shadow-lg
+transition duration-300
+hover:scale-110
+backdrop-blur-md
+"
       >
-        <ChevronRight size={22}/>
+        <ChevronRight size={22} />
       </button>
 
-
       {/* DOTS */}
-
       <div className="absolute z-30 bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
 
         {slides.map((_, index) => (
@@ -159,10 +168,10 @@ function HeroSlider() {
               setCurrent(index);
             }}
             className={`w-3 h-3 rounded-full transition ${
-              index === current
-                ? "bg-white scale-110"
-                : "bg-white/60"
-            }`}
+  index === current
+    ? "bg-[var(--red)] scale-110"
+    : "bg-white/40"
+}`}
           />
 
         ))}

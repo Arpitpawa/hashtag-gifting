@@ -1,6 +1,6 @@
 function EmotionalStory() {
   return (
-    <section className="py-10 bg-white">
+    <section className="py-16 bg-[var(--bg-main)]">
 
       <div className="max-w-7xl mx-auto px-6">
 
@@ -16,12 +16,7 @@ function EmotionalStory() {
   <img
     src="/images/gift-moment.png"
     alt="Gift Moment"
-    className="
-    w-full
-    lg:w-[700px]
-    xl:w-[820px]
-    object-contain
-    "
+   className="w-full lg:w-[700px] xl:w-[820px] object-contain drop-shadow-xl"
   />
 
 </div>
@@ -31,7 +26,7 @@ function EmotionalStory() {
 
           <div className="max-w-xl">
 
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-800 leading-tight mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
               Helping people share life’s joy!
             </h2>
 
@@ -43,15 +38,15 @@ function EmotionalStory() {
 
             <button
               className="
-              bg-primary
-              hover:bg-primaryHover
-              text-white
-              px-8
-              py-3
-              rounded-full
-              font-medium
-              transition
-              "
+bg-[var(--red)]
+text-white
+px-8 py-3
+rounded-full
+font-medium
+transition
+hover:scale-105
+hover:shadow-lg
+"
             >
               Explore More
             </button>
@@ -63,7 +58,7 @@ function EmotionalStory() {
 
         {/* TRUSTED BY */}
 
-        <div className="mt-0 lg:mt-6 text-center">
+        <div className="mt-10 lg:mt-16 text-center">
 
           <h3 className="text-3xl font-semibold text-gray-800 mb-3">
             Trusted By Leading Brands
@@ -76,17 +71,17 @@ function EmotionalStory() {
 
           <div className="flex flex-wrap justify-center items-center gap-16">
 
-            <img src="/logos/tata.png" className="h-10 opacity-70 hover:opacity-100 transition duration-300"/>
+            <img src="/logos/tata.png" className="h-10 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0 transition duration-300"/>
 
-            <img src="/logos/jio.png" className="h-10 opacity-70 hover:opacity-100 transition duration-300"/>
+            <img src="/logos/jio.png" className="h-10 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0 transition duration-300"/>
 
-            <img src="/logos/apollo.png" className="h-10 opacity-70 hover:opacity-100 transition duration-300"/>
+            <img src="/logos/apollo.png" className="h-10 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0 transition duration-300"/>
 
-            <img src="/logos/fortis.png" className="h-10 opacity-70 hover:opacity-100 transition duration-300"/>
+            <img src="/logos/fortis.png" className="h-10 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0 transition duration-300"/>
 
-            <img src="/logos/max.png" className="h-10 opacity-70 hover:opacity-100 transition duration-300"/>
+            <img src="/logos/max.png" className="h-10 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0 transition duration-300"/>
 
-            <img src="/logos/reliance.png" className="h-10 opacity-70 hover:opacity-100 transition duration-300"/>
+            <img src="/logos/reliance.png" className="h-10 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0 transition duration-300"/>
 
           </div>
 

@@ -1,7 +1,5 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import AnnouncementBar from "./AnnouncementBar";
-import SearchOverlay from "./SearchOverlay";
-import CartDrawer from "./CartDrawer";
 
 import {
   Menu,
@@ -16,281 +14,242 @@ import {
 function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null);
-
   const [searchOpen, setSearchOpen] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
 
-  const toggleDropdown = (name) => {
-    setOpenDropdown(openDropdown === name ? null : name);
-  };
+  const searchRef = useRef();
+
+  // close search on outside click
+  useEffect(() => {
+    const handleClick = (e) => {
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
 
   return (
     <>
-      <header className="w-full bg-white shadow-sm relative z-50">
+      <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-50">
 
-        {/* Announcement Bar */}
+        {/* Announcement */}
         <AnnouncementBar />
 
+        {/* NAVBAR */}
+        <div className="grid grid-cols-3 items-center px-6 lg:px-14 py-2.5">
 
-        {/* Main Navbar */}
+          {/* LEFT - LOGO */}
+          <div className="flex items-center gap-3">
+            <button className="lg:hidden" onClick={() => setMenuOpen(true)}>
+              <Menu size={20}/>
+            </button>
 
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <h1
+              className="text-[17px] font-normal tracking-wide text-gray-800"
+              style={{ fontFamily: "Playfair Display, serif" }}
+            >
+              #Tag<span className="text-[var(--red)]">Gifting</span>
+            </h1>
+          </div>
 
-          {/* Mobile Menu Button */}
+          {/* CENTER MENU */}
+        {/* CENTER MENU */}
+<div className="hidden lg:flex justify-center">
 
-          <button
-            className="lg:hidden"
-            onClick={() => setMenuOpen(true)}
-          >
-            <Menu size={24}/>
-          </button>
+  <nav className="flex items-center gap-8 text-[12px] font-medium text-gray-600 whitespace-nowrap">
 
+    {/* Birthday */}
+    <div className="group relative">
+      <button className="flex items-center gap-1">
+        Birthday Gifts <ChevronDown size={12}/>
+      </button>
 
-          {/* Logo */}
+      {/* DROPDOWN */}
+      <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[700px] bg-white shadow-xl rounded-xl p-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
 
-          <h1 className="text-lg md:text-xl font-semibold tracking-wide">
-            Hashtagifting
-          </h1>
+        <div className="grid grid-cols-3 gap-6 text-[12px]">
 
+          <div>
+            <h4 className="text-black font-medium mb-2">For Her</h4>
+            <ul className="space-y-1 text-gray-500">
+              <li>Romantic Gifts</li>
+              <li>Jewellery</li>
+              <li>Custom Gifts</li>
+            </ul>
+          </div>
 
+          <div>
+            <h4 className="text-black font-medium mb-2">Photo Gifts</h4>
+            <ul className="space-y-1 text-gray-500">
+              <li>Photo Frames</li>
+              <li>Memory Boxes</li>
+              <li>Scrapbooks</li>
+            </ul>
+          </div>
 
-          {/* Desktop Navigation */}
+          <div>
+            <h4 className="text-black font-medium mb-2">Popular</h4>
+            <ul className="space-y-1 text-gray-500">
+              <li>Spotify Frame</li>
+              <li>LED Frame</li>
+              <li>Keychains</li>
+            </ul>
+          </div>
 
-          <nav className="hidden lg:flex gap-8 text-sm relative">
+        </div>
 
-            {/* Birthday Mega Menu */}
+      </div>
+    </div>
 
-            <div className="group">
+    {/* Anniversary */}
+    <div className="group relative">
+      <button className="flex items-center gap-1">
+        Anniversary Gifts <ChevronDown size={12}/>
+      </button>
 
-              <button className="flex items-center gap-1 hover:text-purple-500">
-                Birthday Gifts
-                <ChevronDown size={14}/>
-              </button>
+      <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[550px] bg-white shadow-xl rounded-xl p-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
 
-              <div className="absolute left-0 top-8 w-[700px] bg-white shadow-xl rounded-xl p-8 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+        <div className="grid grid-cols-2 gap-6 text-[12px]">
 
-                <div className="grid grid-cols-3 gap-8">
+          <div>
+            <h4 className="font-medium mb-2">Romantic</h4>
+            <ul className="space-y-1 text-gray-500">
+              <li>Couple Frames</li>
+              <li>Love Journals</li>
+              <li>Custom Gifts</li>
+            </ul>
+          </div>
 
-                  <div>
-                    <h4 className="font-semibold mb-3">For Her</h4>
-                    <ul className="space-y-2 text-gray-600">
-                      <li className="hover:text-black cursor-pointer">Romantic Gifts</li>
-                      <li className="hover:text-black cursor-pointer">Jewellery</li>
-                      <li className="hover:text-black cursor-pointer">Custom Gifts</li>
-                    </ul>
+          <div>
+            <h4 className="font-medium mb-2">Popular</h4>
+            <ul className="space-y-1 text-gray-500">
+              <li>Wallet Cards</li>
+              <li>Photo Frames</li>
+              <li>Memory Boxes</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    {/* SIMPLE LINKS */}
+    <div>Gifts by Relationship</div>
+    <div>Gifts by Type</div>
+    <div>Style Your Own Gifts</div>
+
+  </nav>
+
+</div>
+
+          {/* RIGHT SIDE */}
+          <div className="flex items-center justify-end gap-4" ref={searchRef}>
+
+            {/* SEARCH */}
+            <div className="relative hidden lg:block">
+
+              <div
+                onClick={() => setSearchOpen(!searchOpen)}
+                className="flex items-center border border-gray-300 px-3 py-1 rounded-md w-[220px] bg-gray-50 cursor-text"
+              >
+                <Search size={14} className="text-gray-400 mr-2"/>
+                <span className="text-[12px] text-gray-500">
+                  Search
+                </span>
+              </div>
+
+              {/* DROPDOWN */}
+              {searchOpen && (
+                <div className="absolute right-0 top-10 w-[420px] bg-white shadow-2xl rounded-xl p-5 z-50">
+
+                  {/* Popular */}
+                  <div className="mb-4">
+                    <h4 className="text-xs text-gray-500 mb-2">
+                      Popular Choices
+                    </h4>
+
+                    <div className="flex gap-2 flex-wrap">
+                      <span className="px-3 py-1 bg-gray-100 text-xs rounded-full">
+                        Best Selling
+                      </span>
+                      <span className="px-3 py-1 bg-gray-100 text-xs rounded-full">
+                        Photo Frames
+                      </span>
+                      <span className="px-3 py-1 bg-gray-100 text-xs rounded-full">
+                        Gifts for Her
+                      </span>
+                    </div>
                   </div>
 
+                  {/* Products */}
                   <div>
-                    <h4 className="font-semibold mb-3">Photo Gifts</h4>
-                    <ul className="space-y-2 text-gray-600">
-                      <li className="hover:text-black cursor-pointer">Photo Frames</li>
-                      <li className="hover:text-black cursor-pointer">Memory Boxes</li>
-                      <li className="hover:text-black cursor-pointer">Scrapbooks</li>
-                    </ul>
-                  </div>
+                    <h4 className="text-xs text-gray-500 mb-3">
+                      Recommended
+                    </h4>
 
-                  <div>
-                    <h4 className="font-semibold mb-3">Popular</h4>
-                    <ul className="space-y-2 text-gray-600">
-                      <li className="hover:text-black cursor-pointer">Spotify Frame</li>
-                      <li className="hover:text-black cursor-pointer">LED Frame</li>
-                      <li className="hover:text-black cursor-pointer">Keychains</li>
-                    </ul>
+                    <div className="grid grid-cols-4 gap-3">
+                      {[1,2,3,4].map((item) => (
+                        <div key={item}>
+                          <div className="h-20 bg-gray-100 rounded-md mb-2"></div>
+                          <p className="text-[11px] text-gray-600 truncate">
+                            Gift Item
+                          </p>
+                          <p className="text-[11px] text-[var(--red)]">
+                            ₹499
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                 </div>
-
-              </div>
-
-            </div>
-
-
-
-            {/* Anniversary Mega Menu */}
-
-            <div className="group">
-
-              <button className="flex items-center gap-1 hover:text-purple-500">
-                Anniversary Gifts
-                <ChevronDown size={14}/>
-              </button>
-
-              <div className="absolute left-0 top-8 w-[600px] bg-white shadow-xl rounded-xl p-8 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
-
-                <div className="grid grid-cols-2 gap-8">
-
-                  <div>
-                    <h4 className="font-semibold mb-3">Romantic</h4>
-                    <ul className="space-y-2 text-gray-600">
-                      <li>Couple Frames</li>
-                      <li>Love Journals</li>
-                      <li>Custom Gifts</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="font-semibold mb-3">Popular</h4>
-                    <ul className="space-y-2 text-gray-600">
-                      <li>Wallet Cards</li>
-                      <li>Photo Frames</li>
-                      <li>Memory Boxes</li>
-                    </ul>
-                  </div>
-
-                </div>
-
-              </div>
+              )}
 
             </div>
 
-
-
-            <a className="hover:text-purple-500 cursor-pointer">
-              Gifts by Relationship
-            </a>
-
-            <a className="hover:text-purple-500 cursor-pointer">
-              Gifts by Type
-            </a>
-
-            <a className="hover:text-purple-500 cursor-pointer">
-              Style Your Own Gifts
-            </a>
-
-          </nav>
-
-
-
-          {/* Icons */}
-
-          <div className="flex gap-4">
-
-            <Search
-              size={20}
-              className="cursor-pointer"
-              onClick={() => setSearchOpen(true)}
-            />
-
-            <User size={20} className="cursor-pointer"/>
-
-            <Heart size={20} className="cursor-pointer"/>
-
-            <ShoppingBag
-              size={20}
-              className="cursor-pointer"
-              onClick={() => setCartOpen(true)}
-            />
+            {/* ICONS */}
+            <User size={17} className="text-gray-600 cursor-pointer"/>
+            <Heart size={17} className="text-gray-600 cursor-pointer"/>
+            <ShoppingBag size={17} className="text-gray-600 cursor-pointer"/>
 
           </div>
 
         </div>
 
-
-
-        {/* Mobile Drawer Menu */}
-
+        {/* MOBILE MENU */}
         {menuOpen && (
-
           <div className="fixed inset-0 z-50 flex">
 
             <div
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/40"
               onClick={() => setMenuOpen(false)}
             ></div>
 
-            <div className="relative w-[80%] max-w-sm bg-white h-full p-6 overflow-y-auto animate-slideInLeft">
+            <div className="relative w-[80%] max-w-sm bg-white h-full p-6">
 
               <div className="flex justify-between items-center mb-6">
-
-                <h2 className="font-semibold text-lg">
-                  Menu
-                </h2>
-
+                <h2 className="font-semibold text-lg">Menu</h2>
                 <button onClick={() => setMenuOpen(false)}>
                   <X size={22}/>
                 </button>
-
               </div>
 
-
-              <div className="space-y-5 text-sm">
-
-                <div>
-                  <div
-                    onClick={() => toggleDropdown("birthday")}
-                    className="flex justify-between items-center cursor-pointer"
-                  >
-                    Birthday Gifts <ChevronDown size={16}/>
-                  </div>
-
-                  {openDropdown === "birthday" && (
-                    <div className="mt-2 ml-3 space-y-2 text-gray-500">
-                      <div>For Him</div>
-                      <div>For Her</div>
-                      <div>Photo Gifts</div>
-                    </div>
-                  )}
-                </div>
-
-
-                <div>
-                  <div
-                    onClick={() => toggleDropdown("anniversary")}
-                    className="flex justify-between items-center cursor-pointer"
-                  >
-                    Anniversary Gifts <ChevronDown size={16}/>
-                  </div>
-
-                  {openDropdown === "anniversary" && (
-                    <div className="mt-2 ml-3 space-y-2 text-gray-500">
-                      <div>Couple Gifts</div>
-                      <div>Romantic Gifts</div>
-                    </div>
-                  )}
-                </div>
-
-
+              <div className="space-y-4 text-sm text-gray-600">
+                <div>Birthday Gifts</div>
+                <div>Anniversary Gifts</div>
                 <div>Gifts by Relationship</div>
                 <div>Gifts by Type</div>
                 <div>Style Your Own Gifts</div>
-                <div>Special Days</div>
-                <div>Bulk Gifting</div>
-
-              </div>
-
-
-              <div className="mt-10 flex justify-between text-sm text-gray-500">
-                <span>Track Order</span>
-                <span>Log in</span>
               </div>
 
             </div>
 
           </div>
-
         )}
 
       </header>
-
-
-
-      {/* Search Overlay */}
-
-      <SearchOverlay
-        open={searchOpen}
-        setOpen={setSearchOpen}
-      />
-
-
-
-      {/* Cart Drawer */}
-
-      <CartDrawer
-        open={cartOpen}
-        setOpen={setCartOpen}
-      />
-
     </>
   );
 }

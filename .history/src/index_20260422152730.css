@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* 🌈 THEME VARIABLES */
+:root {
+  --black: #0D0D0D;
+  --white: #FFFFFF;
+  --red: #E63946;
+  --brown: #8B5E3C;
+
+  --pastel-pink: #FFE5EC;
+  --pastel-beige: #F8F1EA;
+  --pastel-peach: #FFD6C9;
+  --light-grey: #F5F5F5;
+}
+
+/* 🌍 GLOBAL STYLING */
+html, body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: #222;
+
+  /* 🚫 HIDE SCROLLBAR */
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+}
+
+/* HEADINGS FONT */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🚫 HIDE SCROLLBAR (CHROME, EDGE, SAFARI) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* 🔥 SMOOTH UI */
+* {
+  transition: all 0.3s ease;
+}
+
+/* 🔁 MARQUEE ANIMATION */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+/* 🎬 SLIDE ANIMATION */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.3s ease forwards;
+}
+
+/* 📦 CONTAINER */
+.container-custom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}

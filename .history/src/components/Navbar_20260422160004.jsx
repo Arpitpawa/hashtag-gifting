@@ -1,0 +1,187 @@
+import { useState, useRef, useEffect } from "react";
+import AnnouncementBar from "./AnnouncementBar";
+import SearchOverlay from "./SearchOverlay";
+import CartDrawer from "./CartDrawer";
+
+import {
+  Menu,
+  X,
+  Search,
+  User,
+  Heart,
+  ShoppingBag,
+  ChevronDown
+} from "lucide-react";
+
+function Navbar() {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+
+  const searchRef = useRef();
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <>
+      <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-50">
+
+        <AnnouncementBar />
+
+        {/* MAIN NAVBAR */}
+        <div className="grid grid-cols-3 items-center px-8 lg:px-16 py-2.5">
+
+          {/* LEFT - LOGO */}
+          <div className="flex items-center gap-3">
+            <button className="lg:hidden" onClick={() => setMenuOpen(true)}>
+              <Menu size={20}/>
+            </button>
+
+            <h1
+              className="text-[17px] font-normal tracking-wide text-gray-800"
+              style={{ fontFamily: "Playfair Display, serif" }}
+            >
+              #Tag<span className="text-[var(--red)]">Gifting</span>
+            </h1>
+          </div>
+
+          {/* CENTER MENU (FIXED WIDTH LIKE CHUMBAK) */}
+          <div className="hidden lg:flex justify-center">
+
+            <nav className="flex items-center justify-between w-[700px] text-[12.5px] text-gray-600">
+
+              <div className="flex items-center gap-1 cursor-pointer">
+                Birthday Gifts <ChevronDown size={12}/>
+              </div>
+
+              <div className="flex items-center gap-1 cursor-pointer">
+                Anniversary Gifts <ChevronDown size={12}/>
+              </div>
+
+              <div className="cursor-pointer">
+                Gifts by Relationship
+              </div>
+
+              <div className="cursor-pointer">
+                Gifts by Type
+              </div>
+
+              <div className="cursor-pointer">
+                Style Your Own Gifts
+              </div>
+
+            </nav>
+
+          </div>
+
+          {/* RIGHT SIDE */}
+          <div className="flex items-center justify-end gap-4" ref={searchRef}>
+
+            {/* SEARCH */}
+            <div className="relative hidden lg:block">
+
+              <div
+                onClick={() => setSearchOpen(!searchOpen)}
+                className="flex items-center border border-gray-300 px-3 py-1 rounded-md w-[220px] bg-gray-50 cursor-text"
+              >
+                <Search size={14} className="text-gray-400 mr-2"/>
+                <span className="text-[12px] text-gray-500">
+                  Search
+                </span>
+              </div>
+
+              {/* DROPDOWN */}
+              {searchOpen && (
+                <div className="absolute right-0 top-10 w-[420px] bg-white shadow-2xl rounded-xl p-4 z-50">
+
+                  <h4 className="text-xs text-gray-500 mb-3">
+                    Popular Choices
+                  </h4>
+
+                  <div className="flex gap-2 flex-wrap mb-4">
+                    <span className="px-3 py-1 bg-gray-100 text-xs rounded-full">
+                      Best Selling
+                    </span>
+                    <span className="px-3 py-1 bg-gray-100 text-xs rounded-full">
+                      Photo Frames
+                    </span>
+                  </div>
+
+                  <h4 className="text-xs text-gray-500 mb-3">
+                    Recommended
+                  </h4>
+
+                  <div className="grid grid-cols-4 gap-3">
+                    {[1,2,3,4].map((item) => (
+                      <div key={item}>
+                        <div className="h-20 bg-gray-100 rounded-md mb-2"></div>
+                        <p className="text-[11px] text-gray-600 truncate">
+                          Gift Item
+                        </p>
+                        <p className="text-[11px] text-[var(--red)]">
+                          ₹499
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                </div>
+              )}
+
+            </div>
+
+            {/* ICONS */}
+            <User size={17} className="text-gray-600"/>
+            <Heart size={17} className="text-gray-600"/>
+            <ShoppingBag size={17} className="text-gray-600" onClick={() => setCartOpen(true)}/>
+
+          </div>
+
+        </div>
+
+        {/* MOBILE MENU */}
+        {menuOpen && (
+          <div className="fixed inset-0 z-50 flex">
+
+            <div className="absolute inset-0 bg-black/40" onClick={() => setMenuOpen(false)}></div>
+
+            <div className="relative w-[80%] max-w-sm bg-white h-full p-6">
+
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="font-semibold text-lg">Menu</h2>
+                <button onClick={() => setMenuOpen(false)}>
+                  <X size={22}/>
+                </button>
+              </div>
+
+              <div className="space-y-4 text-sm text-gray-600">
+                <div>Birthday Gifts</div>
+                <div>Anniversary Gifts</div>
+                <div>Gifts by Relationship</div>
+                <div>Gifts by Type</div>
+                <div>Style Your Own Gifts</div>
+              </div>
+
+            </div>
+
+          </div>
+        )}
+
+      </header>
+
+      <SearchOverlay open={searchOpen} setOpen={setSearchOpen} />
+      <CartDrawer open={cartOpen} setOpen={setCartOpen} />
+    </>
+  );
+}
+
+export default Navbar;
